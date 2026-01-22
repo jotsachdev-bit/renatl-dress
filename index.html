@@ -1,0 +1,1590 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Collection | Zari Pakistani Dress Rentals</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #8B0000;
+            --secondary: #D4AF37;
+            --accent: #2E8B57;
+            --light: #FFF8F0;
+            --dark: #2C1810;
+            --gold: #FFD700;
+            --shadow: 0 10px 30px rgba(0,0,0,0.1);
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: var(--light);
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        /* Header */
+        .header {
+            background: white;
+            box-shadow: 0 2px 20px rgba(0,0,0,0.08);
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.2rem 0;
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.2rem;
+            font-weight: 700;
+            color: var(--primary);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .logo span {
+            color: var(--secondary);
+        }
+
+        .logo-icon {
+            color: var(--gold);
+            font-size: 1.8rem;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2.5rem;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 500;
+            font-size: 1rem;
+            position: relative;
+            padding: 0.5rem 0;
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: var(--primary);
+        }
+
+        .nav-links a:after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: 0;
+            left: 0;
+            background: var(--primary);
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover:after,
+        .nav-links a.active:after {
+            width: 100%;
+        }
+
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+        }
+
+        .nav-icon {
+            color: var(--dark);
+            font-size: 1.2rem;
+            position: relative;
+            transition: var(--transition);
+            text-decoration: none;
+        }
+
+        .nav-icon:hover {
+            color: var(--primary);
+            transform: translateY(-2px);
+        }
+
+        .cart-count {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background: var(--primary);
+            color: white;
+            font-size: 0.7rem;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            color: var(--dark);
+            cursor: pointer;
+        }
+
+        /* Collection Header */
+        .collection-header {
+            background: linear-gradient(135deg, var(--primary), #B22222);
+            color: white;
+            padding: 6rem 0 4rem;
+            text-align: center;
+            margin-top: 80px;
+        }
+
+        .collection-header h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 3.5rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+        .collection-header p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* Filter Bar */
+        .filter-bar {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 12px;
+            box-shadow: var(--shadow);
+            margin: 3rem 0;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+            justify-content: center;
+        }
+
+        .filter-group {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .filter-label {
+            font-weight: 600;
+            color: var(--dark);
+        }
+
+        .filter-select {
+            padding: 0.8rem 1.5rem;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            background: white;
+            color: var(--dark);
+            font-family: 'Poppins', sans-serif;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .filter-select:hover {
+            border-color: var(--primary);
+        }
+
+        /* PERFECT GRID FOR 25+ CARDS */
+        .collection-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 2.5rem;
+            margin-bottom: 5rem;
+        }
+
+        /* Dress Card */
+        .dress-card {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            position: relative;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .dress-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+        }
+
+        .dress-image {
+            height: 300px;
+            background-size: cover;
+            background-position: center;
+            position: relative;
+            flex-shrink: 0;
+        }
+
+        .dress-badge {
+            position: absolute;
+            top: 1rem;
+            left: 1rem;
+            background: var(--primary);
+            color: white;
+            padding: 0.5rem 1.2rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+        }
+
+        .dress-content {
+            padding: 1.8rem;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .dress-title {
+            font-size: 1.3rem;
+            margin-bottom: 0.8rem;
+            color: var(--dark);
+            font-weight: 600;
+            line-height: 1.3;
+        }
+
+        .dress-description {
+            color: #666;
+            font-size: 0.95rem;
+            margin-bottom: 1.2rem;
+            line-height: 1.6;
+            flex-grow: 1;
+        }
+
+        .dress-details {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .dress-detail {
+            background: var(--light);
+            padding: 0.4rem 1rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            color: var(--dark);
+        }
+
+        .dress-price {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .current-price {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .original-price {
+            color: #999;
+            text-decoration: line-through;
+            font-size: 1.1rem;
+        }
+
+        .dress-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 1.2rem;
+            border-top: 1px solid rgba(0,0,0,0.08);
+            margin-top: auto;
+        }
+
+        .dress-rating {
+            color: var(--gold);
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            gap: 0.3rem;
+        }
+
+        .btn-add-to-cart {
+            background: var(--dark);
+            color: white;
+            border: none;
+            padding: 0.8rem 1.8rem;
+            border-radius: 6px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+        }
+
+        .btn-add-to-cart:hover {
+            background: var(--primary);
+        }
+
+        /* Pagination */
+        .pagination {
+            display: flex;
+            justify-content: center;
+            gap: 0.5rem;
+            margin-bottom: 5rem;
+        }
+
+        .page-btn {
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid #ddd;
+            background: white;
+            color: var(--dark);
+            border-radius: 6px;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .page-btn:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+        }
+
+        .page-btn.active {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+
+        /* Footer */
+        .footer {
+            background: var(--dark);
+            color: white;
+            padding: 5rem 0 2rem;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 3rem;
+            margin-bottom: 3rem;
+        }
+
+        .footer-column h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.6rem;
+            margin-bottom: 1.5rem;
+            color: white;
+            font-weight: 600;
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 0.8rem;
+        }
+
+        .footer-links a {
+            color: rgba(255,255,255,0.7);
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .footer-links a:hover {
+            color: var(--secondary);
+            padding-left: 5px;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+
+        .social-links a {
+            color: white;
+            background: rgba(255,255,255,0.1);
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition);
+        }
+
+        .social-links a:hover {
+            background: var(--primary);
+            transform: translateY(-3px);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            color: rgba(255,255,255,0.6);
+            font-size: 0.9rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 1200px) {
+            .collection-grid {
+                grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            }
+        }
+
+        @media (max-width: 992px) {
+            .nav-links {
+                position: fixed;
+                top: 80px;
+                left: 0;
+                right: 0;
+                background: white;
+                flex-direction: column;
+                padding: 2rem;
+                box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+                display: none;
+            }
+            .nav-links.active {
+                display: flex;
+            }
+            .mobile-menu-btn {
+                display: block;
+            }
+            .collection-header h1 {
+                font-size: 2.8rem;
+            }
+            .filter-bar {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            .filter-group {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .collection-grid {
+                grid-template-columns: 1fr;
+            }
+            .collection-header {
+                padding: 5rem 0 3rem;
+            }
+            .collection-header h1 {
+                font-size: 2.2rem;
+            }
+            #container {
+                padding: 0 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <a href="index.html" class="logo">
+                    <i class="fas fa-palette logo-icon"></i>
+                    Zari<span>.</span>
+                </a>
+                
+                <button class="mobile-menu-btn" id="mobileMenuBtn">
+                    <i class="fas fa-bars"></i>
+                </button>
+
+                <ul class="nav-links" id="navLinks">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="collection.html" class="active">Collection</a></li>
+                    <li><a href="#container">Categories</a></li>
+                </ul>
+
+                <div class="nav-actions">
+                    <a href="#" class="nav-icon" id="searchBtn">
+                        <i class="fas fa-search"></i>
+                    </a>
+                    <a href="#" class="nav-icon" id="userBtn">
+                        <i class="fas fa-user"></i>
+                    </a>
+                    <a href="#" class="nav-icon" id="cartBtn">
+                        <i class="fas fa-shopping-bag"></i>
+                        <span class="cart-count" id="cartCount">0</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Collection Header -->
+    <section class="collection-header">
+        <div class="container">
+            <h1>Complete Pakistani Dress Collection</h1>
+            <p>Browse our extensive collection of 25+ authentic Pakistani dresses for every occasion</p>
+        </div>
+    </section>
+
+    <!-- Filter Bar -->
+    <section id="container">
+        <div class="filter-bar">
+            <div class="filter-group">
+                <span class="filter-label">Category:</span>
+                <select class="filter-select" id="categoryFilter">
+                    <option value="all">All Dresses</option>
+                    <option value="bridal">Bridal Lehengas</option>
+                    <option value="formal">Formal Wear</option>
+                    <option value="party">Party Dresses</option>
+                    <option value="eid">Eid Collection</option>
+                    <option value="traditional">Traditional</option>
+                </select>
+            </div>
+            <div class="filter-group">
+                <span class="filter-label">Price Range:</span>
+                <select class="filter-select" id="priceFilter">
+                    <option value="all">All Prices</option>
+                    <option value="0-5000">Under Rs 5,000</option>
+                    <option value="5000-10000">Rs 5,000 - 10,000</option>
+                    <option value="10000-20000">Rs 10,000 - 20,000</option>
+                    <option value="20000+">Above Rs 20,000</option>
+                </select>
+            </div>
+            <div class="filter-group">
+                <span class="filter-label">Sort By:</span>
+                <select class="filter-select" id="sortFilter">
+                    <option value="popular">Most Popular</option>
+                    <option value="newest">Newest First</option>
+                    <option value="price-low">Price: Low to High</option>
+                    <option value="price-high">Price: High to Low</option>
+                    <option value="rating">Highest Rated</option>
+                </select>
+            </div>
+            <button class="filter-select" id="resetFilters" style="background: var(--light);">Reset Filters</button>
+        </div>
+    </section>
+
+    <!-- Collection Grid with 25+ Cards -->
+    <section class="container">
+        <div class="collection-grid" id="dressCollection">
+            <!-- Dress 1 - Red Bridal Lehenga -->
+            <div class="dress-card" data-category="bridal" data-price="8999" data-rating="4.5">
+                <div class="dress-image" style="background-image: url('https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSSYrlo2OxvMy-jLnjYGKwL9ggTB_FKtR3BEw&s')">
+                    <div class="dress-badge">Bridal</div>
+                </div>
+                <div class="dress-content">
+                    <h3 class="dress-title">Red Bridal Lehenga Set</h3>
+                    <p class="dress-description">Traditional red bridal lehenga with intricate zardozi embroidery, stone work, and traditional Pakistani motifs. Includes dupatta and blouse.</p>
+                    <div class="dress-details">
+                        <span class="dress-detail">Zardozi Work</span>
+                        <span class="dress-detail">Silk Fabric</span>
+                        <span class="dress-detail">Heavy Embroidery</span>
+                    </div>
+                    <div class="dress-price">
+                        <span class="current-price">Rs 8,999</span>
+                        <span class="original-price">Rs 25,000</span>
+                    </div>
+                    <div class="dress-meta">
+                        <div class="dress-rating">
+                            <i class="fas fa-star"></i> 4.5
+                        </div>
+                        <button class="btn-add-to-cart" data-id="1">
+                            <i class="fas fa-shopping-bag"></i>
+                            Add to Cart
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Dress 2 - Emerald Green Anarkali -->
+            <div class="dress-card" data-category="formal" data-price="5999" data-rating="4.8">
+                <div class="dress-image" style="background-image: url('https://suratikart.com/cdn/shop/files/MM-184GREEN_1_568bbb25-b648-43f5-a2cc-26e1e74ed66f.jpg?v=1733918769')">
+                    <div class="dress-badge">Formal</div>
+                </div>
+                <div class="dress-content">
+                    <h3 class="dress-title">Emerald Green Anarkali</h3>
+                    <p class="dress-description">Elegant emerald green Anarkali suit with mirror work, sequin detailing, and traditional Pakistani embroidery patterns. Perfect for weddings.</p>
+                    <div class="dress-details">
+                        <span class="dress-detail">Mirror Work</span>
+                        <span class="dress-detail">Georgette</span>
+                        <span class="dress-detail">Floor Length</span>
+                    </div>
+                    <div class="dress-price">
+                        <span class="current-price">Rs 5,999</span>
+                        <span class="original-price">Rs 15,000</span>
+                    </div>
+                    <div class="dress-meta">
+                        <div class="dress-rating">
+                            <i class="fas fa-star"></i> 4.8
+                        </div>
+                        <button class="btn-add-to-cart" data-id="2">
+                            <i class="fas fa-shopping-bag"></i>
+                            Add to Cart
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Dress 3 - Royal Blue Gharara -->
+            <div class="dress-card" data-category="party" data-price="6999" data-rating="4.3">
+                <div class="dress-image" style="background-image: url('https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQCHgaqXUZIvdEQnWb5mGzzF-1cllabIWNWEg&s')">
+                    <div class="dress-badge">Party</div>
+                </div>
+                <div class="dress-content">
+                    <h3 class="dress-title">Royal Blue Gharara Set</h3>
+                    <p class="dress-description">Traditional royal blue gharara set with intricate thread work, gota patti, and traditional Pakistani design elements for festive occasions.</p>
+                    <div class="dress-details">
+                        <span class="dress-detail">Gota Patti</span>
+                        <span class="dress-detail">Chiffon</span>
+                        <span class="dress-detail">Traditional</span>
+                    </div>
+                    <div class="dress-price">
+                        <span class="current-price">Rs 6,999</span>
+                        <span class="original-price">Rs 18,000</span>
+                    </div>
+                    <div class="dress-meta">
+                        <div class="dress-rating">
+                            <i class="fas fa-star"></i> 4.3
+                        </div>
+                        <button class="btn-add-to-cart" data-id="3">
+                            <i class="fas fa-shopping-bag"></i>
+                            Add to Cart
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Dress 4 - Pink Eid Dress -->
+            <div class="dress-card" data-category="eid" data-price="4999" data-rating="4.7">
+                <div class="dress-image" style="background-image: url('https://images.unsplash.com/photo-1520006403909-838d6b92c22e?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80')">
+                    <div class="dress-badge">Eid Special</div>
+                </div>
+                <div class="dress-content">
+                    <h3 class="dress-title">Pink Eid Dress</h3>
+                    <p class="dress-description">Beautiful pink traditional dress with delicate embroidery, perfect for Eid celebrations. Features traditional Pakistani cut and design.</p>
+                    <div class="dress-details">
+                        <span class="dress-detail">Eid Special</span>
+                        <span class="dress-detail">Cotton Silk</span>
+                        <span class="dress-detail">Light Embroidery</span>
+                    </div>
+                    <div class="dress-price">
+                        <span class="current-price">Rs 4,999</span>
+                        <span class="original-price">Rs 12,000</span>
+                    </div>
+                    <div class="dress-meta">
+                        <div class="dress-rating">
+                            <i class="fas fa-star"></i> 4.7
+                        </div>
+                        <button class="btn-add-to-cart" data-id="4">
+                            <i class="fas fa-shopping-bag"></i>
+                            Add to Cart
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Dress 5 - Gold Embroidered Lehenga -->
+            <div class="dress-card" data-category="bridal" data-price="12999" data-rating="4.9">
+                <div class="dress-image" style="background-image: url('https://images.unsplash.com/photo-1572804013309-59a88b7e92f1?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80')">
+                    <div class="dress-badge">Premium Bridal</div>
+                </div>
+                <div class="dress-content">
+                    <h3 class="dress-title">Gold Embroidered Lehenga</h3>
+                    <p class="dress-description">Premium gold embroidered bridal lehenga with heavy zari work, Swarovski crystals, and traditional Pakistani bridal craftsmanship.</p>
+                    <div class="dress-details">
+                        <span class="dress-detail">Heavy Zari</span>
+                        <span class="dress-detail">Velvet</span>
+                        <span class="dress-detail">Crystal Work</span>
+                    </div>
+                    <div class="dress-price">
+                        <span class="current-price">Rs 12,999</span>
+                        <span class="original-price">Rs 35,000</span>
+                    </div>
+                    <div class="dress-meta">
+                        <div class="dress-rating">
+                            <i class="fas fa-star"></i> 4.9
+                        </div>
+                        <button class="btn-add-to-cart" data-id="5">
+                            <i class="fas fa-shopping-bag"></i>
+                            Add to Cart
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Dress 6 - Maroon Formal Gown -->
+            <div class="dress-card" data-category="formal" data-price="7999" data-rating="4.4">
+                <div class="dress-image" style="background-image: url('https://images.unsplash.com/photo-1515372039744-b8f02a3ae446?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80')">
+                    <div class="dress-badge">Formal</div>
+                </div>
+                <div class="dress-content">
+                    <h3 class="dress-title">Maroon Formal Gown</h3>
+                    <p class="dress-description">Elegant maroon formal gown with traditional Pakistani embroidery, perfect for wedding receptions and formal events.</p>
+                    <div class="dress-details">
+                        <span class="dress-detail">Heavy Work</span>
+                        <span class="dress-detail">Net Fabric</span>
+                        <span class="dress-detail">Formal Wear</span>
+                    </div>
+                    <div class="dress-price">
+                        <span class="current-price">Rs 7,999</span>
+                        <span class="original-price">Rs 22,000</span>
+                    </div>
+                    <div class="dress-meta">
+                        <div class="dress-rating">
+                            <i class="fas fa-star"></i> 4.4
+                        </div>
+                        <button class="btn-add-to-cart" data-id="6">
+                            <i class="fas fa-shopping-bag"></i>
+                            Add to Cart
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Dress 7 - Purple Pakistani Dress -->
+            <div class="dress-card" data-category="party" data-price="5499" data-rating="4.6">
+                <div class="dress-image" style="background-image: url('https://images.unsplash.com/photo-1519699047748-de8e457a634e?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80')">
+                    <div class="dress-badge">Party Wear</div>
+                </div>
+                <div class="dress-content">
+                    <h3 class="dress-title">Purple Pakistani Dress</h3>
+                    <p class="dress-description">Stylish purple Pakistani dress with modern traditional fusion design, perfect for parties and special gatherings.</p>
+                    <div class="dress-details">
+                        <span class="dress-detail">Modern Design</span>
+                        <span class="dress-detail">Crepe</span>
+                        <span class="dress-detail">Party Wear</span>
+                    </div>
+                    <div class="dress-price">
+                        <span class="current-price">Rs 5,499</span>
+                        <span class="original-price">Rs 14,000</span>
+                    </div>
+                    <div class="dress-meta">
+                        <div class="dress-rating">
+                            <i class="fas fa-star"></i> 4.6
+                        </div>
+                        <button class="btn-add-to-cart" data-id="7">
+                            <i class="fas fa-shopping-bag"></i>
+                            Add to Cart
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Dress 8 - Traditional Sindhi Ajrak -->
+            <div class="dress-card" data-category="traditional" data-price="8999" data-rating="4.5">
+                <div class="dress-image" style="background-image: url('https://images.unsplash.com/photo-1543163521-1bf539c55dd2?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80')">
+                    <div class="dress-badge">Traditional</div>
+                </div>
+                <div class="dress-content">
+                    <h3 class="dress-title">Traditional Sindhi Ajrak</h3>
+                    <p class="dress-description">Authentic Sindhi Ajrak print dress with traditional embroidery, representing Pakistani cultural heritage.</p>
+                    <div class="dress-details">
+                        <span class="dress-detail">Ajrak Print</span>
+                        <span class="dress-detail">Cotton</span>
+                        <span class="dress-detail">Cultural</span>
+                    </div>
+                    <div class="dress-price">
+                        <span class="current-price">Rs 8,999</span>
+                        <span class="original-price">Rs 24,000</span>
+                    </div>
+                    <div class="dress-meta">
+                        <div class="dress-rating">
+                            <i class="fas fa-star"></i> 4.5
+                        </div>
+                        <button class="btn-add-to-cart" data-id="8">
+                            <i class="fas fa-shopping-bag"></i>
+                            Add to Cart
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Dress 9 - White Eid Dress -->
+            <div class="dress-card" data-category="eid" data-price="4599" data-rating="4.2">
+                <div class="dress-image" style="background-image: url('https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80')">
+                    <div class="dress-badge">Eid Collection</div>
+                </div>
+                <div class="dress-content">
+                    <h3 class="dress-title">White Eid Dress</h3>
+                    <p class="dress-description">Elegant white dress with gold embroidery, perfect for Eid prayers and celebrations with family.</p>
+                    <div class="dress-details">
+                        <span class="dress-detail">Gold Embroidery</span>
+                        <span class="dress-detail">Organza</span>
+                        <span class="dress-detail">Eid Special</span>
+                    </div>
+                    <div class="dress-price">
+                        <span class="current-price">Rs 4,599</span>
+                        <span class="original-price">Rs 11,000</span>
+                    </div>
+                    <div class="dress-meta">
+                        <div class="dress-rating">
+                            <i class="fas fa-star"></i> 4.2
+                        </div>
+                        <button class="btn-add-to-cart" data-id="9">
+                            <i class="fas fa-shopping-bag"></i>
+                            Add to Cart
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Dress 10 - Royal Bridal Ensemble -->
+            <div class="dress-card" data-category="bridal" data-price="14999" data-rating="5.0">
+                <div class="dress-image" style="background-image: url('https://images.unsplash.com/photo-1539008835657-9e8e9680c956?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80')">
+                    <div class="dress-badge">Luxury Bridal</div>
+                </div>
+                <div class="dress-content">
+                    <h3 class="dress-title">Royal Bridal Ensemble</h3>
+                    <p class="dress-description">Luxury royal bridal ensemble with extensive embroidery, pearl work, and traditional Pakistani craftsmanship.</p>
+                    <div class="dress-details">
+                        <span class="dress-detail">Pearl Work</span>
+                        <span class="dress-detail">Heavy Silk</span>
+                        <span class="dress-detail">Royal Design</span>
+                    </div>
+                    <div class="dress-price">
+                        <span class="current-price">Rs 14,999</span>
+                        <span class="original-price">Rs 45,000</span>
+                    </div>
+                    <div class="dress-meta">
+                        <div class="dress-rating">
+                            <i class="fas fa-star"></i> 5.0
+                        </div>
+                        <button class="btn-add-to-cart" data-id="10">
+                            <i class="fas fa-shopping-bag"></i>
+                            Add to Cart
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Dress 11 - Casual Pakistani Kurti -->
+            <div class="dress-card" data-category="party" data-price="3999" data-rating="4.3">
+                <div class="dress-image" style="background-image: url('https://images.unsplash.com/photo-1525507119028-ed4c629a60a3?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80')">
+                    <div class="dress-badge">Casual Party</div>
+                </div>
+                <div class="dress-content">
+                    <h3 class="dress-title">Casual Pakistani Kurti</h3>
+                    <p class="dress-description">Comfortable yet stylish Pakistani kurti with traditional prints, perfect for casual gatherings and everyday wear.</p>
+                    <div class="dress-details">
+                        <span class="dress-detail">Casual Wear</span>
+                        <span class="dress-detail">Cotton</span>
+                        <span class="dress-detail">Printed</span>
+                    </div>
+                    <div class="dress-price">
+                        <span class="current-price">Rs 3,999</span>
+                        <span class="original-price">Rs 8,000</span>
+                    </div>
+                    <div class="dress-meta">
+                        <div class="dress-rating">
+                            <i class="fas fa-star"></i> 4.3
+                        </div>
+                        <button class="btn-add-to-cart" data-id="11">
+                            <i class="fas fa-shopping-bag"></i>
+                            Add to Cart
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Dress 12 - Wedding Guest Dress -->
+            <div class="dress-card" data-category="formal" data-price="8999" data-rating="4.7">
+                <div class="dress-image" style="background-image: url('https://images.unsplash.com/photo-1595777457583-95e059d581b8?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80')">
+                    <div class="dress-badge">Wedding Guest</div>
+                </div>
+                <div class="dress-content">
+                    <h3 class="dress-title">Wedding Guest Dress</h3>
+                    <p class="dress-description">Elegant dress perfect for wedding guests, featuring traditional Pakistani embroidery on premium fabric.</p>
+                    <div class="dress-details">
+                        <span class="dress-detail">Guest Wear</span>
+                        <span class="dress-detail">Silk Blend</span>
+                        <span class="dress-detail">Formal</span>
+                    </div>
+                    <div class="dress-price">
+                        <span class="current-price">Rs 8,999</span>
+                        <span class="original-price">Rs 23,000</span>
+                    </div>
+                    <div class="dress-meta">
+                        <div class="dress-rating">
+                            <i class="fas fa-star"></i> 4.7
+                        </div>
+                        <button class="btn-add-to-cart" data-id="12">
+                            <i class="fas fa-shopping-bag"></i>
+                            Add to Cart
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Dress 13 - Balochi Traditional Dress -->
+            <div class="dress-card" data-category="traditional" data-price="6999" data-rating="4.4">
+                <div class="dress-image" style="background-image: url('https://images.unsplash.com/photo-1543163521-1bf539c55dd2?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80')">
+                    <div class="dress-badge">Traditional</div>
+                </div>
+                <div class="dress-content">
+                    <h3 class="dress-title">Balochi Traditional Dress</h3>
+                    <p class="dress-description">Authentic Balochi traditional dress with mirror work and intricate embroidery, representing Pakistani culture.</p>
+                    <div class="dress-details">
+                        <span class="dress-detail">Balochi</span>
+                        <span class="dress-detail">Mirror Work</span>
+                        <span class="dress-detail">Cultural</span>
+                    </div>
+                    <div class="dress-price">
+                        <span class="current-price">Rs 6,999</span>
+                        <span class="original-price">Rs 16,000</span>
+                    </div>
+                    <div class="dress-meta">
+                        <div class="dress-rating">
+                            <i class="fas fa-star"></i> 4.4
+                        </div>
+                        <button class="btn-add-to-cart" data-id="13">
+                            <i class="fas fa-shopping-bag"></i>
+                            Add to Cart
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Dress 14 - Eid Celebration Dress -->
+            <div class="dress-card" data-category="eid" data-price="5299" data-rating="4.6">
+                <div class="dress-image" style="background-image: url('https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80')">
+                    <div class="dress-badge">Eid Collection</div>
+                </div>
+                <div class="dress-content">
+                    <h3 class="dress-title">Eid Celebration Dress</h3>
+                    <p class="dress-description">Beautiful dress for Eid celebrations with traditional Pakistani embroidery and festive colors.</p>
+                    <div class="dress-details">
+                        <span class="dress-detail">Festive</span>
+                        <span class="dress-detail">Chiffon</span>
+                        <span class="dress-detail">Eid Wear</span>
+                    </div>
+                    <div class="dress-price">
+                        <span class="current-price">Rs 5,299</span>
+                        <span class="original-price">Rs 13,000</span>
+                    </div>
+                    <div class="dress-meta">
+                        <div class="dress-rating">
+                            <i class="fas fa-star"></i> 4.6
+                        </div>
+                        <button class="btn-add-to-cart" data-id="14">
+                            <i class="fas fa-shopping-bag"></i>
+                            Add to Cart
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Dress 15 - Mehndi Night Dress -->
+            <div class="dress-card" data-category="party" data-price="4499" data-rating="4.1">
+                <div class="dress-image" style="background-image: url('https://images.unsplash.com/photo-1525507119028-ed4c629a60a3?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80')">
+                    <div class="dress-badge">Party Wear</div>
+                </div>
+                <div class="dress-content">
+                    <h3 class="dress-title">Mehndi Night Dress</h3>
+                    <p class="dress-description">Colorful dress perfect for mehndi night celebrations with traditional Pakistani design and comfortable fit.</p>
+                    <div class="dress-details">
+                        <span class="dress-detail">Mehndi Night</span>
+                        <span class="dress-detail">Colorful</span>
+                        <span class="dress-detail">Comfortable</span>
+                    </div>
+                    <div class="dress-price">
+                        <span class="current-price">Rs 4,499</span>
+                        <span class="original-price">Rs 10,000</span>
+                    </div>
+                    <div class="dress-meta">
+                        <div class="dress-rating">
+                            <i class="fas fa-star"></i> 4.1
+                        </div>
+                        <button class="btn-add-to-cart" data-id="15">
+                            <i class="fas fa-shopping-bag"></i>
+                            Add to Cart
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Add more dresses here for 25+ total -->
+            <!-- Dress 16 -->
+            <div class="dress-card" data-category="bridal" data-price="10999" data-rating="4.8">
+                <div class="dress-image" style="background-image: url('https://images.unsplash.com/photo-1585487000160-6eb9ce6b5aae?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80')">
+                    <div class="dress-badge">Bridal</div>
+                </div>
+                <div class="dress-content">
+                    <h3 class="dress-title">Traditional Red Lehenga</h3>
+                    <p class="dress-description">Classic red lehenga with traditional Pakistani embroidery, perfect for traditional wedding ceremonies.</p>
+                    <div class="dress-details">
+                        <span class="dress-detail">Traditional</span>
+                        <span class="dress-detail">Silk</span>
+                        <span class="dress-detail">Heavy Work</span>
+                    </div>
+                    <div class="dress-price">
+                        <span class="current-price">Rs 10,999</span>
+                        <span class="original-price">Rs 30,000</span>
+                    </div>
+                    <div class="dress-meta">
+                        <div class="dress-rating">
+                            <i class="fas fa-star"></i> 4.8
+                        </div>
+                        <button class="btn-add-to-cart" data-id="16">
+                            <i class="fas fa-shopping-bag"></i>
+                            Add to Cart
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Dress 17 -->
+            <div class="dress-card" data-category="formal" data-price="8999" data-rating="4.5">
+                <div class="dress-image" style="background-image: url('https://images.unsplash.com/photo-1595777457583-95e059d581b8?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80')">
+                    <div class="dress-badge">Formal</div>
+                </div>
+                <div class="dress-content">
+                    <h3 class="dress-title">Formal Reception Dress</h3>
+                    <p class="dress-description">Elegant dress for wedding receptions with traditional Pakistani embroidery and modern silhouette.</p>
+                    <div class="dress-details">
+                        <span class="dress-detail">Reception</span>
+                        <span class="dress-detail">Net</span>
+                        <span class="dress-detail">Embroidered</span>
+                    </div>
+                    <div class="dress-price">
+                        <span class="current-price">Rs 8,999</span>
+                        <span class="original-price">Rs 24,000</span>
+                    </div>
+                    <div class="dress-meta">
+                        <div class="dress-rating">
+                            <i class="fas fa-star"></i> 4.5
+                        </div>
+                        <button class="btn-add-to-cart" data-id="17">
+                            <i class="fas fa-shopping-bag"></i>
+                            Add to Cart
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Dress 18 -->
+            <div class="dress-card" data-category="party" data-price="5999" data-rating="4.3">
+                <div class="dress-image" style="background-image: url('https://images.unsplash.com/photo-1515372039744-b8f02a3ae446?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80')">
+                    <div class="dress-badge">Party</div>
+                </div>
+                <div class="dress-content">
+                    <h3 class="dress-title">Party Anarkali Suit</h3>
+                    <p class="dress-description">Beautiful Anarkali suit perfect for parties and celebrations with traditional Pakistani design elements.</p>
+                    <div class="dress-details">
+                        <span class="dress-detail">Anarkali</span>
+                        <span class="dress-detail">Chiffon</span>
+                        <span class="dress-detail">Party Wear</span>
+                    </div>
+                    <div class="dress-price">
+                        <span class="current-price">Rs 5,999</span>
+                        <span class="original-price">Rs 15,000</span>
+                    </div>
+                    <div class="dress-meta">
+                        <div class="dress-rating">
+                            <i class="fas fa-star"></i> 4.3
+                        </div>
+                        <button class="btn-add-to-cart" data-id="18">
+                            <i class="fas fa-shopping-bag"></i>
+                            Add to Cart
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Dress 19 -->
+            <div class="dress-card" data-category="eid" data-price="4799" data-rating="4.4">
+                <div class="dress-image" style="background-image: url('https://images.unsplash.com/photo-1520006403909-838d6b92c22e?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80')">
+                    <div class="dress-badge">Eid Special</div>
+                </div>
+                <div class="dress-content">
+                    <h3 class="dress-title">Eid Party Dress</h3>
+                    <p class="dress-description">Special Eid dress with traditional Pakistani embroidery and festive colors for celebrations.</p>
+                    <div class="dress-details">
+                        <span class="dress-detail">Eid</span>
+                        <span class="dress-detail">Georgette</span>
+                        <span class="dress-detail">Festive</span>
+                    </div>
+                    <div class="dress-price">
+                        <span class="current-price">Rs 4,799</span>
+                        <span class="original-price">Rs 12,000</span>
+                    </div>
+                    <div class="dress-meta">
+                        <div class="dress-rating">
+                            <i class="fas fa-star"></i> 4.4
+                        </div>
+                        <button class="btn-add-to-cart" data-id="19">
+                            <i class="fas fa-shopping-bag"></i>
+                            Add to Cart
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Dress 20 -->
+            <div class="dress-card" data-category="traditional" data-price="7999" data-rating="4.6">
+                <div class="dress-image" style="background-image: url('https://images.unsplash.com/photo-1543163521-1bf539c55dd2?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80')">
+                    <div class="dress-badge">Traditional</div>
+                </div>
+                <div class="dress-content">
+                    <h3 class="dress-title">Pakistani Cultural Dress</h3>
+                    <p class="dress-description">Traditional Pakistani cultural dress representing the rich heritage and craftsmanship of Pakistan.</p>
+                    <div class="dress-details">
+                        <span class="dress-detail">Cultural</span>
+                        <span class="dress-detail">Handcrafted</span>
+                        <span class="dress-detail">Traditional</span>
+                    </div>
+                    <div class="dress-price">
+                        <span class="current-price">Rs 7,999</span>
+                        <span class="original-price">Rs 20,000</span>
+                    </div>
+                    <div class="dress-meta">
+                        <div class="dress-rating">
+                            <i class="fas fa-star"></i> 4.6
+                        </div>
+                        <button class="btn-add-to-cart" data-id="20">
+                            <i class="fas fa-shopping-bag"></i>
+                            Add to Cart
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Continue adding more dresses up to 25+ -->
+            <!-- Dress 21 -->
+            <div class="dress-card" data-category="bridal" data-price="11999" data-rating="4.9">
+                <div class="dress-image" style="background-image: url('https://images.unsplash.com/photo-1585487000160-6eb9ce6b5aae?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80')">
+                    <div class="dress-badge">Premium</div>
+                </div>
+                <div class="dress-content">
+                    <h3 class="dress-title">Premium Bridal Lehenga</h3>
+                    <p class="dress-description">Premium quality bridal lehenga with extensive embroidery and traditional Pakistani craftsmanship.</p>
+                    <div class="dress-details">
+                        <span class="dress-detail">Premium</span>
+                        <span class="dress-detail">Heavy Work</span>
+                        <span class="dress-detail">Bridal</span>
+                    </div>
+                    <div class="dress-price">
+                        <span class="current-price">Rs 11,999</span>
+                        <span class="original-price">Rs 32,000</span>
+                    </div>
+                    <div class="dress-meta">
+                        <div class="dress-rating">
+                            <i class="fas fa-star"></i> 4.9
+                        </div>
+                        <button class="btn-add-to-cart" data-id="21">
+                            <i class="fas fa-shopping-bag"></i>
+                            Add to Cart
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Dress 22 -->
+            <div class="dress-card" data-category="formal" data-price="8499" data-rating="4.5">
+                <div class="dress-image" style="background-image: url('https://images.unsplash.com/photo-1595777457583-95e059d581b8?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80')">
+                    <div class="dress-badge">Formal</div>
+                </div>
+                <div class="dress-content">
+                    <h3 class="dress-title">Formal Evening Gown</h3>
+                    <p class="dress-description">Elegant formal evening gown with traditional Pakistani embroidery for special events.</p>
+                    <div class="dress-details">
+                        <span class="dress-detail">Evening</span>
+                        <span class="dress-detail">Silk</span>
+                        <span class="dress-detail">Formal</span>
+                    </div>
+                    <div class="dress-price">
+                        <span class="current-price">Rs 8,499</span>
+                        <span class="original-price">Rs 22,000</span>
+                    </div>
+                    <div class="dress-meta">
+                        <div class="dress-rating">
+                            <i class="fas fa-star"></i> 4.5
+                        </div>
+                        <button class="btn-add-to-cart" data-id="22">
+                            <i class="fas fa-shopping-bag"></i>
+                            Add to Cart
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Dress 23 -->
+            <div class="dress-card" data-category="party" data-price="5199" data-rating="4.2">
+                <div class="dress-image" style="background-image: url('https://images.unsplash.com/photo-1515372039744-b8f02a3ae446?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80')">
+                    <div class="dress-badge">Party</div>
+                </div>
+                <div class="dress-content">
+                    <h3 class="dress-title">Casual Party Dress</h3>
+                    <p class="dress-description">Comfortable yet stylish party dress with traditional Pakistani design elements.</p>
+                    <div class="dress-details">
+                        <span class="dress-detail">Casual</span>
+                        <span class="dress-detail">Comfort</span>
+                        <span class="dress-detail">Party</span>
+                    </div>
+                    <div class="dress-price">
+                        <span class="current-price">Rs 5,199</span>
+                        <span class="original-price">Rs 13,000</span>
+                    </div>
+                    <div class="dress-meta">
+                        <div class="dress-rating">
+                            <i class="fas fa-star"></i> 4.2
+                        </div>
+                        <button class="btn-add-to-cart" data-id="23">
+                            <i class="fas fa-shopping-bag"></i>
+                            Add to Cart
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Dress 24 -->
+            <div class="dress-card" data-category="eid" data-price="4899" data-rating="4.7">
+                <div class="dress-image" style="background-image: url('https://images.unsplash.com/photo-1520006403909-838d6b92c22e?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80')">
+                    <div class="dress-badge">Eid Special</div>
+                </div>
+                <div class="dress-content">
+                    <h3 class="dress-title">Festive Eid Dress</h3>
+                    <p class="dress-description">Beautiful festive dress for Eid celebrations with traditional Pakistani embroidery.</p>
+                    <div class="dress-details">
+                        <span class="dress-detail">Festive</span>
+                        <span class="dress-detail">Eid</span>
+                        <span class="dress-detail">Traditional</span>
+                    </div>
+                    <div class="dress-price">
+                        <span class="current-price">Rs 4,899</span>
+                        <span class="original-price">Rs 12,500</span>
+                    </div>
+                    <div class="dress-meta">
+                        <div class="dress-rating">
+                            <i class="fas fa-star"></i> 4.7
+                        </div>
+                        <button class="btn-add-to-cart" data-id="24">
+                            <i class="fas fa-shopping-bag"></i>
+                            Add to Cart
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Dress 25 -->
+            <div class="dress-card" data-category="traditional" data-price="7599" data-rating="4.4">
+                <div class="dress-image" style="background-image: url('https://images.unsplash.com/photo-1543163521-1bf539c55dd2?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80')">
+                    <div class="dress-badge">Traditional</div>
+                </div>
+                <div class="dress-content">
+                    <h3 class="dress-title">Traditional Pakistani Dress</h3>
+                    <p class="dress-description">Authentic traditional Pakistani dress representing the cultural heritage of Pakistan.</p>
+                    <div class="dress-details">
+                        <span class="dress-detail">Traditional</span>
+                        <span class="dress-detail">Cultural</span>
+                        <span class="dress-detail">Handmade</span>
+                    </div>
+                    <div class="dress-price">
+                        <span class="current-price">Rs 7,599</span>
+                        <span class="original-price">Rs 19,000</span>
+                    </div>
+                    <div class="dress-meta">
+                        <div class="dress-rating">
+                            <i class="fas fa-star"></i> 4.4
+                        </div>
+                        <button class="btn-add-to-cart" data-id="25">
+                            <i class="fas fa-shopping-bag"></i>
+                            Add to Cart
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Pagination -->
+        <div class="pagination">
+            <button class="page-btn active">1</button>
+            <button class="page-btn">2</button>
+            <button class="page-btn">3</button>
+            <button class="page-btn">4</button>
+            <button class="page-btn">5</button>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-column">
+                    <h3>Zari Rentals</h3>
+                    <p>Premium Pakistani dress rentals for weddings, Eid, parties, and special occasions. Traditional elegance made accessible.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-whatsapp"></i></a>
+                        <a href="#"><i class="fab fa-tiktok"></i></a>
+                    </div>
+                </div>
+                <div class="footer-column">
+                    <h3>Quick Links</h3>
+                    <ul class="footer-links">
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="collection.html">Collection</a></li>
+                        <li><a href="index.html#categories">Categories</a></li>
+                        <li><a href="index.html#dresses">Featured</a></li>
+                        <li><a href="index.html#how-it-works">How It Works</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Customer Service</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">Size Guide</a></li>
+                        <li><a href="#">Shipping & Returns</a></li>
+                        <li><a href="#">FAQ</a></li>
+                        <li><a href="#">Contact Us</a></li>
+                        <li><a href="#">Privacy Policy</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Contact Info</h3>
+                    <ul class="footer-links">
+                        <li><a href="#"><i class="fas fa-map-marker-alt"></i> Karachi, Pakistan</a></li>
+                        <li><a href="#"><i class="fas fa-phone"></i> +92 300 1234567</a></li>
+                        <li><a href="#"><i class="fas fa-envelope"></i> info@zarirentals.com</a></li>
+                        <li><a href="#"><i class="fas fa-clock"></i> Mon-Sun: 10AM-8PM</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2023 Zari Pakistani Dress Rentals. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile Menu Toggle
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const navLinks = document.getElementById('navLinks');
+        const cartCount = document.getElementById('cartCount');
+        const addToCartButtons = document.querySelectorAll('.btn-add-to-cart');
+        const filterSelects = document.querySelectorAll('.filter-select');
+        const resetFiltersBtn = document.getElementById('resetFilters');
+        const dressCards = document.querySelectorAll('.dress-card');
+        const navLinksAll = document.querySelectorAll('.nav-links a');
+        
+        let cart = JSON.parse(localStorage.getItem('zariCart')) || [];
+
+        // Update cart count
+        function updateCartCount() {
+            const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+            cartCount.textContent = totalItems;
+            localStorage.setItem('zariCart', JSON.stringify(cart));
+        }
+
+        // Add to cart functionality
+        addToCartButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                const productId = button.getAttribute('data-id');
+                const productCard = button.closest('.dress-card');
+                const productName = productCard.querySelector('.dress-title').textContent;
+                const productPrice = productCard.querySelector('.current-price').textContent;
+                
+                const existingProduct = cart.find(item => item.id === productId);
+                
+                if (existingProduct) {
+                    existingProduct.quantity += 1;
+                } else {
+                    cart.push({
+                        id: productId,
+                        name: productName,
+                        price: productPrice,
+                        quantity: 1
+                    });
+                }
+                
+                updateCartCount();
+                
+                // Show success feedback
+                const originalText = button.innerHTML;
+                button.innerHTML = '<i class="fas fa-check"></i> Added';
+                button.style.background = 'var(--accent)';
+                
+                setTimeout(() => {
+                    button.innerHTML = originalText;
+                    button.style.background = '';
+                }, 1500);
+            });
+        });
+
+        // Filter functionality
+        function filterDresses() {
+            const category = document.getElementById('categoryFilter').value;
+            const price = document.getElementById('priceFilter').value;
+            const sort = document.getElementById('sortFilter').value;
+            
+            dressCards.forEach(card => {
+                let showCard = true;
+                const cardCategory = card.getAttribute('data-category');
+                const cardPrice = parseInt(card.getAttribute('data-price'));
+                
+                // Category filter
+                if (category !== 'all' && cardCategory !== category) {
+                    showCard = false;
+                }
+                
+                // Price filter
+                if (price !== 'all') {
+                    if (price === '0-5000' && cardPrice > 5000) showCard = false;
+                    if (price === '5000-10000' && (cardPrice < 5000 || cardPrice > 10000)) showCard = false;
+                    if (price === '10000-20000' && (cardPrice < 10000 || cardPrice > 20000)) showCard = false;
+                    if (price === '20000+' && cardPrice < 20000) showCard = false;
+                }
+                
+                // Show/hide card
+                card.style.display = showCard ? 'flex' : 'none';
+            });
+            
+            // Sort functionality
+            const container = document.getElementById('dressCollection');
+            const cards = Array.from(dressCards).filter(card => card.style.display !== 'none');
+            
+            cards.sort((a, b) => {
+                const aPrice = parseInt(a.getAttribute('data-price'));
+                const bPrice = parseInt(b.getAttribute('data-price'));
+                const aRating = parseFloat(a.getAttribute('data-rating'));
+                const bRating = parseFloat(b.getAttribute('data-rating'));
+                
+                switch(sort) {
+                    case 'price-low':
+                        return aPrice - bPrice;
+                    case 'price-high':
+                        return bPrice - aPrice;
+                    case 'rating':
+                        return bRating - aRating;
+                    case 'newest':
+                        return 0; // In real app, you'd have date attribute
+                    default:
+                        return 0;
+                }
+            });
+            
+            // Reorder cards in container
+            cards.forEach(card => {
+                container.appendChild(card);
+            });
+        }
+
+        // Add event listeners to filters
+        filterSelects.forEach(select => {
+            select.addEventListener('change', filterDresses);
+        });
+
+        // Reset filters
+        resetFiltersBtn.addEventListener('click', () => {
+            filterSelects.forEach(select => {
+                select.value = select.id === 'categoryFilter' ? 'all' : 
+                              select.id === 'priceFilter' ? 'all' : 
+                              select.id === 'sortFilter' ? 'popular' : 'all';
+            });
+            filterDresses();
+        });
+
+        // Mobile menu toggle
+        mobileMenuBtn.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+        });
+
+        // Close mobile menu when clicking outside
+        document.addEventListener('click', (e) => {
+            if (!navLinks.contains(e.target) && !mobileMenuBtn.contains(e.target) && navLinks.classList.contains('active')) {
+                navLinks.classList.remove('active');
+            }
+        });
+
+        // Active nav link management
+        navLinksAll.forEach(link => {
+            link.addEventListener('click', (e) => {
+                // Remove active class from all links
+                navLinksAll.forEach(l => l.classList.remove('active'));
+                // Add active class to clicked link
+                link.classList.add('active');
+                
+                // Close mobile menu if open
+                if (window.innerWidth <= 992) {
+                    navLinks.classList.remove('active');
+                }
+                
+                // Handle anchor links
+                if (link.getAttribute('href').startsWith('#')) {
+                    e.preventDefault();
+                    const targetId = link.getAttribute('href');
+                    const targetElement = document.querySelector(targetId);
+                    if (targetElement) {
+                        window.scrollTo({
+                            top: targetElement.offsetTop - 100,
+                            behavior: 'smooth'
+                        });
+                    }
+                }
+            });
+        });
+
+        // Pagination
+        document.querySelectorAll('.page-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                document.querySelectorAll('.page-btn').forEach(b => b.classList.remove('active'));
+                this.classList.add('active');
+                // In a real app, you would load different page content here
+                window.scrollTo({
+                    top: document.querySelector('.collection-grid').offsetTop - 100,
+                    behavior: 'smooth'
+                });
+            });
+        });
+
+        // Cart button functionality
+        document.getElementById('cartBtn').addEventListener('click', (e) => {
+            e.preventDefault();
+            if (cart.length === 0) {
+                alert('Your cart is empty. Add some beautiful dresses first!');
+            } else {
+                alert(`You have ${cart.reduce((sum, item) => sum + item.quantity, 0)} items in your cart. Total: ${cart.reduce((sum, item) => {
+                    const price = parseInt(item.price.replace(/[^0-9]/g, ''));
+                    return sum + (price * item.quantity);
+                }, 0).toLocaleString('en-PK', {style: 'currency', currency: 'PKR'})}`);
+            }
+        });
+
+        // Initialize cart count
+        updateCartCount();
+    </script>
+</body>
+</html>
